@@ -1,6 +1,6 @@
 # メルカリShops宛名ラベル作成ツール (Mercari Shops Mailing Label Tool)
 
-> A free web tool that makes mailing labels from a Mercari Shops order CSV. The CSV is read in the browser and never uploaded. The page uses Google Analytics 4 for access measurement and Google Fonts; CSV contents are not sent to either.
+> A free web tool that makes mailing labels from a Mercari Shops order CSV. Commercial use is permitted, including Mercari Shops and other sales/shipping work; redistribution, resale, or re-offering the tool as another service is not. The CSV is read in the browser and never uploaded. The page uses Google Analytics 4 for access measurement and Google Fonts; CSV contents are not sent to either.
 
 ## Tool
 
