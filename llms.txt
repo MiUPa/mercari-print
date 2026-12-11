@@ -1,10 +1,11 @@
 # メルカリShops宛名ラベル作成ツール (Mercari Shops Mailing Label Tool)
 
-> A free web tool that creates mailing labels in Nagagata No.3 envelope format from Mercari Shops order CSV files. Everything runs in the browser; order data and personal information are never uploaded to a server.
+> A free web tool that makes mailing labels from a Mercari Shops order CSV. The CSV is read in the browser and never uploaded. The page uses Google Analytics 4 for access measurement and Google Fonts; CSV contents are not sent to either.
 
 ## Tool
 
-- [メルカリShops宛名ラベル作成ツール](https://mercari-print.miupa.jp/): Upload a Mercari Shops order CSV, set the sender information, and print address labels sized for Nagagata No.3 envelopes. Sender information can be saved in the browser for reuse. No sign-up, no data collection.
+- [メルカリShops宛名ラベル作成ツール](https://mercari-print.miupa.jp/): Reads a CSV whose header contains these seven exact column names: order_id, shipping_postal_code, shipping_state, shipping_city, shipping_address_1, shipping_address_2, shipping_name. No column-name conversion and no support for ordinary Mercari CSV formats. Printing is A4 portrait, 100% scale, no margins, with a 120x235mm (Nagagata No.3) area at the top left, one order per page. It does not support commercial label-sheet (sticker) paper such as 24-up sheets, and printing directly on envelopes is not guaranteed. Sender information is kept in the browser's localStorage. No sign-up.
+- [メルカリShopsの宛名ラベルを注文CSVから印刷する方法](https://miupa.jp/mercari-print-guide/): Japanese guide covering the seven column names, print settings, limitations, common failures, and a fictional two-order sample CSV. Last updated 2026-12-11.
 
 ## About
 

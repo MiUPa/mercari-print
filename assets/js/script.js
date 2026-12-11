@@ -57,7 +57,6 @@ function processCSV() {
     const file = fileInput.files[0];
     
     if (file) {
-        console.log('CSVファイルが選択されました:', file.name);
         const reader = new FileReader();
         reader.onload = function(e) {
             const arrayBuffer = e.target.result;
@@ -79,12 +78,11 @@ function processCSV() {
                 console.error('サポートされていないエンコーディングです:', encoding);
                 return;
             }
-
-            console.log('CSVの内容:', text.substring(0, 200) + '...'); // 最初の200文字を表示
             
             const orders = parseCSV(text);
-            console.log('パース結果:', orders);
             updateDataTable(orders);
+            // 計測は成功した事実だけ。件数・ファイル名・注文の中身は送らない
+            if (orders.length > 0 && typeof gtag === 'function') gtag('event', 'csv_loaded');
         };
         reader.readAsArrayBuffer(file); // ArrayBufferとして読み込む
     } else {
@@ -230,6 +228,7 @@ async function printSelectedLabels() {
         if (!confirmed) return;
     }
 
+    if (typeof gtag === 'function') gtag('event', 'print_requested');
     window.print();
 }
 
@@ -301,7 +300,6 @@ function processSenderCSV() {
     const file = fileInput.files[0];
     
     if (file) {
-        console.log('送り主情報CSVファイルが選択されました:', file.name);
         const reader = new FileReader();
         reader.onload = function(e) {
             const text = e.target.result;
