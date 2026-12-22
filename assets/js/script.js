@@ -302,46 +302,50 @@ document.addEventListener('DOMContentLoaded', () => {
     setupAutoSave();
 });
 
+// 送り主情報CSVのパース。購入者側と同じ parseCSVRows を使う。
+// 以前の split('\n') / split(',') は CRLF で最終ヘッダーに \r が付いて形式エラーになり、
+// 引用符内カンマ・改行で列がずれ、短い行では undefined.replace で例外になっていた。
+function parseSenderCSV(csvText) {
+    const rows = parseCSVRows(csvText);
+    if (rows.length < 2) return null;
+    const headers = rows[0].map(h => h.trim());
+    const requiredHeaders = ['organization', 'name', 'postal_code', 'address', 'website'];
+    if (!requiredHeaders.every(header => headers.includes(header))) return null;
+    const data = rows[1];
+    const cell = (header) => {
+        const v = data[headers.indexOf(header)];
+        return v == null ? '' : v.trim();
+    };
+    return {
+        organization: cell('organization'),
+        name: cell('name'),
+        postalCode: cell('postal_code'),
+        address: cell('address'),
+        website: cell('website')
+    };
+}
+
 // 送り主情報CSVの処理
 function processSenderCSV() {
     const fileInput = document.getElementById('senderCsvFile');
     const file = fileInput.files[0];
-    
+
     if (file) {
         const reader = new FileReader();
         reader.onload = function(e) {
-            const text = e.target.result;
-            const lines = text.split('\n');
-            if (lines.length < 2) {
-                alert('CSVファイルの形式が正しくありません。');
-                return;
-            }
-            
-            const headers = lines[0].split(',');
-            const data = lines[1].split(',');
-            
-            // ヘッダーの検証
-            const requiredHeaders = ['organization', 'name', 'postal_code', 'address', 'website'];
-            const isValidFormat = requiredHeaders.every(header => headers.includes(header));
-            
-            if (!isValidFormat) {
+            const sender = parseSenderCSV(e.target.result);
+
+            if (!sender) {
                 alert('CSVファイルの形式が正しくありません。テンプレートファイルを使用してください。');
                 return;
             }
-            
-            // 各フィールドのインデックスを取得
-            const orgIndex = headers.indexOf('organization');
-            const nameIndex = headers.indexOf('name');
-            const postalIndex = headers.indexOf('postal_code');
-            const addressIndex = headers.indexOf('address');
-            const websiteIndex = headers.indexOf('website');
-            
+
             // フォームに値を設定
-            document.getElementById('organization').value = data[orgIndex].replace(/^"|"$/g, '').trim();
-            document.getElementById('name').value = data[nameIndex].replace(/^"|"$/g, '').trim();
-            document.getElementById('postalCode').value = data[postalIndex].replace(/^"|"$/g, '').trim();
-            document.getElementById('address').value = data[addressIndex].replace(/^"|"$/g, '').trim();
-            document.getElementById('website').value = data[websiteIndex].replace(/^"|"$/g, '').trim();
+            document.getElementById('organization').value = sender.organization;
+            document.getElementById('name').value = sender.name;
+            document.getElementById('postalCode').value = sender.postalCode;
+            document.getElementById('address').value = sender.address;
+            document.getElementById('website').value = sender.website;
             
             // LocalStorageに保存
             const senderInfo = {
