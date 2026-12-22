@@ -90,42 +90,50 @@ function processCSV() {
     }
 }
 
+// RFC 4180 相当の最小CSVパーサー。引用符内のカンマ・改行・"" と CRLF に対応する。
+// 以前の split(',') は引用符内カンマで列がずれ（氏名に部屋番号が入る）、
+// CRLF では最終列名に \r が付いて氏名列を見失い例外で止まっていた（tests/parse-csv.test.js）。
+function parseCSVRows(csvText) {
+    const rows = [];
+    let row = [], field = '', inQuotes = false;
+    for (let i = 0; i < csvText.length; i++) {
+        const c = csvText[i];
+        if (inQuotes) {
+            if (c === '"') {
+                if (csvText[i + 1] === '"') { field += '"'; i++; }
+                else inQuotes = false;
+            } else field += c;
+        } else if (c === '"' && field === '') {
+            inQuotes = true;
+        } else if (c === ',') {
+            row.push(field); field = '';
+        } else if (c === '\n' || c === '\r') {
+            if (c === '\r' && csvText[i + 1] === '\n') i++;
+            row.push(field); field = '';
+            rows.push(row); row = [];
+        } else field += c;
+    }
+    if (field !== '' || row.length > 0) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.some(v => v.trim() !== ''));
+}
+
 function parseCSV(csvText) {
-    const lines = csvText.split('\n');
-    const headers = lines[0].split(',');
-    
-    // ヘッダーのインデックスを取得
-    const orderIdIndex = headers.findIndex(h => h === 'order_id');
-    const postalCodeIndex = headers.findIndex(h => h === 'shipping_postal_code');
-    const stateIndex = headers.findIndex(h => h === 'shipping_state');
-    const cityIndex = headers.findIndex(h => h === 'shipping_city');
-    const address1Index = headers.findIndex(h => h === 'shipping_address_1');
-    const address2Index = headers.findIndex(h => h === 'shipping_address_2');
-    const nameIndex = headers.findIndex(h => h === 'shipping_name');
-    
-    // ヘッダー行を除いたデータ行を処理
-    const orders = lines.slice(1).filter(line => line.trim()).map(line => {
-        const orderData = line.split(',');
-        // ダブルクォーテーションを除去する関数
-        const removeQuotes = (str) => str.replace(/^"|"$/g, '');
-        
-        // 住所を結合
-        const fullAddress = [
-            removeQuotes(orderData[stateIndex]),
-            removeQuotes(orderData[cityIndex]),
-            removeQuotes(orderData[address1Index]),
-            removeQuotes(orderData[address2Index])
-        ].filter(Boolean).join('');
-        
-        return {
-            orderId: removeQuotes(orderData[orderIdIndex]),
-            postalCode: removeQuotes(orderData[postalCodeIndex]),
-            address: fullAddress,
-            name: removeQuotes(orderData[nameIndex])
-        };
-    });
-    
-    return orders;
+    const rows = parseCSVRows(csvText);
+    if (rows.length === 0) return [];
+    const headers = rows[0].map(h => h.trim());
+    const idx = {};
+    ['order_id', 'shipping_postal_code', 'shipping_state', 'shipping_city',
+     'shipping_address_1', 'shipping_address_2', 'shipping_name']
+        .forEach(h => { idx[h] = headers.indexOf(h); });
+    const cell = (row, h) => (idx[h] >= 0 && row[idx[h]] != null) ? row[idx[h]] : '';
+
+    return rows.slice(1).map(row => ({
+        orderId: cell(row, 'order_id'),
+        postalCode: cell(row, 'shipping_postal_code'),
+        address: ['shipping_state', 'shipping_city', 'shipping_address_1', 'shipping_address_2']
+            .map(h => cell(row, h)).filter(Boolean).join(''),
+        name: cell(row, 'shipping_name')
+    }));
 }
 
 function formatPostalCode(code) {
