@@ -4,7 +4,7 @@
 
 ## Tool
 
-- [メルカリShops宛名ラベル作成ツール](https://mercari-print.miupa.jp/): Reads a CSV whose header contains these seven exact column names: order_id, shipping_postal_code, shipping_state, shipping_city, shipping_address_1, shipping_address_2, shipping_name. No column-name conversion and no support for ordinary Mercari CSV formats. Printing is A4 portrait, 100% scale, no margins, with a 120x235mm (Nagagata No.3) area at the top left, one order per page. It does not support commercial label-sheet (sticker) paper such as 24-up sheets, and printing directly on envelopes is not guaranteed. Sender information is kept in the browser's localStorage. No sign-up.
+- [メルカリShops宛名ラベル作成ツール](https://miupa.jp/mercari-print/): Reads a CSV whose header contains these seven exact column names: order_id, shipping_postal_code, shipping_state, shipping_city, shipping_address_1, shipping_address_2, shipping_name. No column-name conversion and no support for ordinary Mercari CSV formats. Printing is A4 portrait, 100% scale, no margins, with a 120x235mm (Nagagata No.3) area at the top left, one order per page. It does not support commercial label-sheet (sticker) paper such as 24-up sheets, and printing directly on envelopes is not guaranteed. Sender information is kept in the browser's localStorage. No sign-up.
 - [メルカリShopsの宛名ラベルを注文CSVから印刷する方法](https://miupa.jp/mercari-print-guide/): Japanese guide covering the seven column names, print settings, limitations, common failures, and a fictional two-order sample CSV. Last updated 2026-12-11.
 
 ## About

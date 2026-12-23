@@ -5,7 +5,7 @@
 
 ## サイト
 
-[サイトを見る](https://mercari-print.miupa.jp/)
+[サイトを見る](https://miupa.jp/mercari-print/)
 
 ![スクリーンショット](docs/images/screenshot.png)
 

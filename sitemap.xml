@@ -6,7 +6,7 @@
 
     <!-- メインページ -->
     <url>
-        <loc>https://mercari-print.miupa.jp/</loc>
+        <loc>https://miupa.jp/mercari-print/</loc>
         <lastmod>2026-12-23</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
@@ -14,7 +14,7 @@
 
     <!-- プライバシーポリシー -->
     <url>
-        <loc>https://mercari-print.miupa.jp/legal/privacy.html</loc>
+        <loc>https://miupa.jp/mercari-print/legal/privacy.html</loc>
         <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
@@ -22,7 +22,7 @@
 
     <!-- 利用規約 -->
     <url>
-        <loc>https://mercari-print.miupa.jp/legal/terms.html</loc>
+        <loc>https://miupa.jp/mercari-print/legal/terms.html</loc>
         <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
@@ -30,7 +30,7 @@
 
     <!-- 免責事項 -->
     <url>
-        <loc>https://mercari-print.miupa.jp/legal/disclaimer.html</loc>
+        <loc>https://miupa.jp/mercari-print/legal/disclaimer.html</loc>
         <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
@@ -38,7 +38,7 @@
 
     <!-- 運営者情報 -->
     <url>
-        <loc>https://mercari-print.miupa.jp/legal/about.html</loc>
+        <loc>https://miupa.jp/mercari-print/legal/about.html</loc>
         <lastmod>2026-12-23</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
